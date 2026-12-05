@@ -1,0 +1,1 @@
+V17.0 — Mặt đứng, sảnh cầu thang, kiến trúc mái, sân khấu. A3/B3 tạm là sảnh; số phòng chưa khảo sát. Tầng 2 chỉ xem. Bản nền 2.5D kết xuất sẵn được giữ nguyên. V16 phục hồi qua /v16.html. Không thay đổi ranh giới hay camera.

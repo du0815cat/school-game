@@ -1,3 +1,13 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nam Cường V16</title></head><body style="background:#26362c;color:#f5f0e3;font:16px system-ui;padding:2rem">Đang tải Nam Cường V16…<script>
-(async()=>{try{let [a,b]=await Promise.all([fetch('./v15-base.html'),fetch('./v16-architecture.js')]);if(!a.ok||!b.ok)throw Error('Không đọc được dữ liệu');let [base,code]=await Promise.all([a.text(),b.text()]);const marker="requestAnimationFrame(frame)}).catch(err=>";if(!base.includes(marker))throw Error('Không tìm thấy điểm nâng cấp V15');base=base.replace('function toggleUI(){',()=>code+'\nfunction toggleUI(){').replace(marker,()=> 'upgradeV16();window.__test.physics=M.collision;requestAnimationFrame(frame)}).catch(err=>');document.open();document.write(base);document.close()}catch(e){document.body.textContent='Không thể nạp V16: '+e.message+' ';let a=document.createElement('a');a.href='./v15-base.html';a.textContent='Mở bản V15';document.body.append(a)}})();
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nam Cường V17</title></head><body style="background:#26362c;color:#f5f0e3;font:16px system-ui;padding:2rem">Đang tải Nam Cường V17…<script>
+(async()=>{try{
+let res=await Promise.all(['v15-base.html','v16-architecture.js','v17/geometry.js','v17/architecture.js'].map(p=>fetch('./'+p)));
+if(res.some(a=>!a.ok))throw Error('Không đọc được dữ liệu');
+let [base,old,geom,arch]=await Promise.all(res.map(a=>a.text()));
+let marker="requestAnimationFrame(frame)}).catch(err=>";
+if(!base.includes(marker)||!base.includes('function toggleUI(){')||!old.includes('facade();'))throw Error('Không tìm thấy điểm nâng cấp');
+old=old.replace('facade();','/* V17 replaces facade */');
+base=base.replace('function toggleUI(){',()=>[old,geom,arch,'function toggleUI(){'].join('\n')).replace(marker,()=> 'prepareV17();upgradeV16();upgradeV17();window.__test.physics=M.collision;window.__test.rooms=M.rooms;requestAnimationFrame(frame)}).catch(err=>');
+base=base.replace("chưa xác nhận cầu thang.","cầu thang đã có mô hình, chưa chuyển tầng.");
+document.open();document.write(base);document.close()
+}catch(e){document.body.textContent='Không thể nạp V17: '+e.message+' ';let a=document.createElement('a');a.href='./v16.html';a.textContent='Mở bản V16';document.body.append(a)}})();
 </script></body></html>
